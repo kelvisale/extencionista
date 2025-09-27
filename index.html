@@ -1,0 +1,537 @@
+<?php
+
+include('protect.php');
+
+?>
+
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>triagem</title>
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+    <style>
+        :root {
+    --primary-color: #3498db;
+    --secondary-color: #2980b9;
+    --text-color: #ecf0f1;
+    --text-secondary-color: #000f1f;
+    --background-color: #34495e;
+}
+body{
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: var(--background-color );
+    transition: background-color 0.5s ease;
+}
+
+.menu-lateral {
+   position: fixed; 
+   left: -300px;
+   top: 0;
+   width: 300px;
+   height: 100%;
+   background-color: var(--background-color);
+   z-index: 99;
+   box-shadow: 0 0 20px rgba(0, 0, 0, 0,1);
+   transition: all 0.5s cubic-bezier(0.68, -0.55, 0.27, 1.55);
+}
+
+.menu-lateral.ativo{
+    left: 0;
+}
+
+.menu-lateral ul{
+    list-style-type: none;
+    padding: 0;
+    margin-top: 60px;
+}
+
+.menu-lateral ul li{
+    padding: 15px 30px;
+}
+
+.menu-lateral ul li a{
+    text-decoration: none;
+    color: var(--text-color);
+    font-size: 18px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.menu-lateral ul li a i{
+    font-size: 24px;
+}
+
+.menu-lateral ul li:hover {
+    background-color: var(--secondary-color);
+}
+
+.menu-lateral ul li a i:hover {
+    transform: translateX(5px) rotate(5px);
+}
+
+.botao-menu{
+    background-color: var(--primary-color);
+    position: fixed;
+    left: 20px;
+    top: 20px;
+    z-index: 130;
+    border-radius: 5px;
+    font-size: 24px;
+    border: none;
+    padding: 10px 15px;
+    cursor: pointer;
+    color: var(--text-color);
+    transition: all 0.5s  ease-in-out;
+}
+.botao-menu:hover{
+    background-color: var(--secondary-color);
+}
+
+.botao-menu.ativo {
+    left: 320px;
+}
+
+.conteudo {
+    margin-left: 80px;
+    padding: 40px;
+    color: var(--text-secondary-color);
+    transition:all 0.5s ease;
+}
+
+.conteudo.ativo{
+    margin-left: 320px;
+    color: var(--background-color);
+    color: var(--text-color);
+}
+
+.background{
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+    opacity: 0;
+    visibility: hidden;
+    z-index: 100;
+}
+
+.background.ativo {
+    opacity: 1;
+    visibility: visible;
+}
+
+.input-group {
+    display: flex;
+    align-items: center;
+    padding: 8px 16px 8px 8px;
+    border-radius: 24px;
+    background-color: #ffff;
+    gap: 8px;
+}
+
+.input-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 100%;
+    min-width: 32px;
+    min-height: 32px;
+    background-color: var(--primary-color);
+    color: #ffffff;
+}
+
+.input-field {
+    width: 100%;
+    border: none;
+    background-color: transparent;
+}
+
+.input-field:focus {
+    outline: none;
+}
+/* conteudo */
+
+.conteudo {
+    align-items: center;
+    justify-items: center;
+}
+.itens {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    list-style: none;
+    margin-top: 12px;
+    background-color: #ffffff;
+    border-radius: 24px;
+    padding: 14px;
+    width: 350px;
+    max-height: 421px;
+    overflow-y: auto;
+}
+
+.item {
+    display: flex;
+    gap: 12px;
+}
+
+.item-image {
+    width: 100px;
+    height: 120px;
+}
+
+.item-image img{
+    width: 100px;
+    height: 120px;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+.item-title {
+    font-size: 18px;
+    color: #333;
+}
+
+.item-subtitle{
+    font-size: 12px;
+    color: #666;
+}
+.item-description {
+    font-size: 14px;
+    color: #666;
+}
+
+#no_results {
+    display: none;
+    text-align: center;
+}
+
+.saiba-mais {
+    background-color: #2980b9;;
+    text-align: center;
+    width: 300px;
+    height: 28px;
+    border-radius: 10px;
+    
+
+}
+
+.saiba-mais a {
+    text-decoration: none;
+    color: white;
+}
+
+.saiba-mais:hover {
+    background-color: #34495e;
+}
+
+main p a {
+    color: #000f1f;
+    text-decoration: none;
+}
+main p a:hover{
+    color: #3498db;
+}
+
+
+    </style>
+</head>
+<body>
+
+    <button class="botao-menu">
+        <i class="fa-solid fa-bars"></i>
+    </button>
+
+    <nav class="menu-lateral">
+        <ul>
+            <li>
+                <a href="index.html">
+                    <i class="fa-solid fa-house"></i>
+                    Home
+                </a>
+            </li>
+            <li>
+                <a href="#">
+                    <i class="fa-solid fa-info"></i>
+                    sobre
+                </a>
+            </li>
+            <li>
+                <p>
+                    <a href="atendimento.html">
+                        <i class="fa-solid fa-gear"></i>
+                        atendimento
+                    </a>
+                </p>
+            </li>
+            <li>
+                <a href="#">
+                    <i class="fa-regular fa-envelope"></i>
+                    contato
+                </a>
+            </li>
+            
+        </ul>
+
+        
+    </nav>
+
+    <div class="background"></div>
+
+    <main class="conteudo">
+        <div id="conteiner">
+            <div class="input-group">
+                <div class="input-icon">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                </div>
+                <input id="search" type="text" class="input-field" placeholder="Pesquisar">
+            </div>
+
+            <ul class="itens">
+                <li class="item">
+                    <div class="item-image">
+                      <!--
+                        <img src="imagems/hipertensão.jpg" alt="hipertensão">
+                        -->
+                    </div>
+
+                    <div class="item-content">
+                        <h2 class="item-title">
+                            Hipertensão
+                        </h2>
+
+                        <p class="item-subtitle">
+                            <!--
+                            <i class="fa-solid fa-house-medical-flag"></i> 
+                            -->
+                        </p>
+
+                        <p class="item-description">
+                            A hipertensão arterial é uma condição em que a pressão do sangue contra as paredes das artérias está constantemente elevada. Ela muitas vezes não causa sintomas no início — por isso é conhecida como o "assassino silencioso". Com o tempo, pode sobrecarregar o coração e danificar vasos sanguíneos, aumentando o risco de infarto, AVC e problemas renais.
+                        </p>
+
+                        <div class="saiba-mais"><a href="hipertencao.html">Saiba mais</a></div>
+                    </div>
+
+
+                </li>
+
+
+
+                <li class="item">
+                    <div class="item-image">
+                      <!--
+                        <img src="imagems/hipertensão.jpg" alt="hipertensão">
+                        -->
+                    </div>
+
+                    <div class="item-content">
+                        <h2 class="item-title">
+                            Câncer
+                        </h2>
+
+                        <p class="item-subtitle">
+                            <!--
+                            <i class="fa-solid fa-house-medical-flag"></i> 
+                            -->
+                        </p>
+
+                        <p class="item-description">
+                            O câncer é o crescimento descontrolado de células no corpo que passam a se comportar de forma anormal. Ele pode surgir em praticamente qualquer parte do corpo e se manifesta de maneiras diferentes, dependendo do tipo e da pessoa.
+
+                            Nem sempre tem sintomas no início, e por isso o diagnóstico precoce é tão importante — quanto antes for descoberto, maiores são as chances de tratamento e cura.
+
+                            Apesar de ser uma palavra que assusta, câncer não é uma sentença de morte. Hoje, muitos tipos têm tratamento eficaz, e milhares de pessoas vivem bem após o diagnóstico.
+
+                            A prevenção passa por hábitos saudáveis, como não fumar, se alimentar bem, praticar exercícios e fazer exames de rotina.
+                        </p>
+
+                        <div class="saiba-mais"><a href="cancer.html">Saiba mais</a></div>
+
+                    </div>
+
+                </li>
+
+                <li class="item">
+                    <div class="item-image">
+                      <!--
+                        <img src="imagems/hipertensão.jpg" alt="hipertensão">
+                        -->
+                    </div>
+
+                    <div class="item-content">
+                        <h2 class="item-title">
+                            Diabetes
+                        </h2>
+
+                        <p class="item-subtitle">
+                            <!--
+                            <i class="fa-solid fa-house-medical-flag"></i> 
+                            -->
+                        </p>
+
+                        <p class="item-description">
+                            O diabetes é uma condição em que o corpo tem dificuldade para controlar a quantidade de açúcar (glicose) no sangue. Isso acontece por falta de insulina ou porque o corpo não a usa corretamente.
+
+                            Existem diferentes tipos, mas os mais comuns são o tipo 1, que geralmente aparece na infância, e o tipo 2, mais comum em adultos e muitas vezes ligado ao estilo de vida.
+                        </p>
+
+                        <div class="saiba-mais"><a href="diabetes.html">Saiba mais</a></div>
+
+                    </div>
+
+                </li>
+
+                <li class="item">
+                    <div class="item-image">
+                      <!--
+                        <img src="imagems/hipertensão.jpg" alt="hipertensão">
+                        -->
+                    </div>
+
+                    <div class="item-content">
+                        <h2 class="item-title">
+                            Alzheimer
+                        </h2>
+
+                        <p class="item-subtitle">
+                            <!--
+                            <i class="fa-solid fa-house-medical-flag"></i> 
+                            -->
+                        </p>
+
+                        <p class="item-description">
+                            O Alzheimer é uma doença que afeta o cérebro, provocando uma perda lenta e progressiva da memória, do raciocínio e da capacidade de realizar tarefas do dia a dia. É o tipo mais comum de demência, e geralmente aparece em pessoas mais velhas.
+
+                            No começo, pequenos esquecimentos chamam a atenção. Com o tempo, a pessoa pode ter dificuldade para reconhecer familiares, se orientar no tempo e no espaço, ou até cuidar de si mesma.
+                        </p>
+
+                        <div class="saiba-mais"><a href="alzheimer.html">Saiba mais</a></div>
+
+                    </div>
+
+                </li>
+
+                <li class="item">
+                    <div class="item-image">
+                      <!--
+                        <img src="imagems/hipertensão.jpg" alt="hipertensão">
+                        -->
+                    </div>
+
+                    <div class="item-content">
+                        <h2 class="item-title">
+                            Gripe
+                        </h2>
+
+                        <p class="item-subtitle">
+                            <!--
+                            <i class="fa-solid fa-house-medical-flag"></i> 
+                            -->
+                        </p>
+
+                        <p class="item-description">
+                            A gripe é uma infecção viral comum, causada pelo vírus influenza, que atinge principalmente o sistema respiratório. Os sintomas aparecem de forma repentina e incluem febre, dores no corpo, cansaço, tosse, dor de garganta e coriza.
+
+                            Embora muita gente confunda com um resfriado, a gripe costuma ser mais intensa e debilitante. Na maioria dos casos, melhora em poucos dias com repouso, hidratação e cuidados simples. Mas em pessoas mais vulneráveis — como idosos, crianças pequenas e quem tem outras doenças — pode trazer complicações sérias, como pneumonia.
+                        </p>
+
+                        <div class="saiba-mais"><a href="gripe.html">Saiba mais</a></div>
+
+                    </div>
+
+                </li>
+
+                                <li class="item">
+                    <div class="item-image">
+                      <!--
+                        <img src="imagems/hipertensão.jpg" alt="hipertensão">
+                        -->
+                    </div>
+
+                    <div class="item-content">
+                        <h2 class="item-title">
+                            Dengue
+                        </h2>
+
+                        <p class="item-subtitle">
+                            <!--
+                            <i class="fa-solid fa-house-medical-flag"></i> 
+                            -->
+                        </p>
+
+                        <p class="item-description">
+                            A dengue é uma doença viral transmitida pela picada do mosquito Aedes aegypti, que se espalha principalmente em épocas de calor e chuva. Os principais sintomas são febre alta, dores no corpo, nas articulações, atrás dos olhos, fraqueza e manchas na pele.
+
+                            Na maioria dos casos, a dengue é leve, mas em algumas pessoas pode evoluir para formas mais graves, com risco de sangramentos e complicações sérias. Por isso, é fundamental procurar atendimento médico aos primeiros sinais.
+                        </p>
+
+                        <div class="saiba-mais"><a href="dengue.html">Saiba mais</a></div>
+
+                    </div>
+
+                </li>
+
+                                <li class="item">
+                    <div class="item-image">
+                      <!--
+                        <img src="imagems/hipertensão.jpg" alt="hipertensão">
+                        -->
+                    </div>
+
+                    <div class="item-content">
+                        <h2 class="item-title">
+                            Covid-19
+                        </h2>
+
+                        <p class="item-subtitle">
+                            <!--
+                            <i class="fa-solid fa-house-medical-flag"></i> 
+                            -->
+                        </p>
+
+                        <p class="item-description">
+                            A COVID-19 é uma doença causada pelo coronavírus SARS-CoV-2, que surgiu no final de 2019 e se espalhou rapidamente pelo mundo, mudando a vida de milhões de pessoas.
+
+                            Ela pode causar sintomas leves, como tosse, febre e cansaço, mas também pode levar a complicações graves, especialmente em pessoas idosas ou com problemas de saúde. Em alguns casos, afeta os pulmões e outros órgãos, exigindo internação.
+                        </p>
+
+                        <div class="saiba-mais"><a href="covid.html">Saiba mais</a></div>
+
+                    </div>
+
+
+
+                </li>
+
+                
+
+
+                <li id="no_results">
+                    <p>nenhum resultado encontrado</p>
+
+                </li>
+
+                
+            </ul>
+        </div>
+
+        <p><a href="atendimento.html">locais de atendimento</a></p>
+        
+    </main>
+
+
+
+
+</body>
+    <script src="script.js">
+
+    </script>
+</html>

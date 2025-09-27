@@ -1,0 +1,56 @@
+<?php
+
+include('protect.php');
+
+?>
+
+
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="estrelas"></div>
+    <div class="cadastro">
+
+        <h1>Cadastro</h1>
+
+        <form action="#">
+            <div class="cadastrar">
+
+                 <label for="nome">Nome completo:</label>
+                <input type="text" id="nome" name="nome" required>
+
+                <label for="email">E-mail:</label>
+                <input type="email" id="email" name="email" required>
+
+                <label for="telefone">Telefone:</label>
+                <input type="tel" id="telefone" name="telefone" required placeholder="00">
+
+                <label for="data_nasc">Data de nascimento:</label>
+                <input type="date" id="data_nasc" name="data_nasc" required>
+
+                <label for="peso">Peso (kg):</label>
+                <input type="number" id="peso" name="peso" step="0.1" required>
+
+                <label for="altura">Altura (m):</label>
+                <input type="number" id="altura" name="altura" step="0.01" required>
+
+                <label for="senha">Senha:</label>
+                <input type="password" id="senha" name="senha" required>
+
+                <label for="repita_senha">Repita a Senha:</label>
+                <input type="password" id="repita_senha" name="repita_senha" required>
+            </div>
+            <div>
+                <button type="submit" ><a href="login.html">enviar</a></button>
+            </div>
+        </form>
+
+    </div>
+</body>
+</html>
